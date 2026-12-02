@@ -436,6 +436,85 @@ app.get('/', (req, res) => {
       show(data);
       refreshWallet();
     }
+const roadCanvas = document.createElement("canvas");
+roadCanvas.id = "roadCanvas";
+roadCanvas.width = 360;
+roadCanvas.height = 170;
+roadCanvas.style.cssText = "width:100%;max-width:420px;border-radius:12px;background:#1e293b;display:block;margin:12px auto;";
+
+const cashoutBtn = document.createElement("button");
+cashoutBtn.id = "cashoutBtn";
+cashoutBtn.type = "button";
+cashoutBtn.textContent = "سحب الأرباح الآن";
+cashoutBtn.style.cssText = "display:block;margin:8px auto;padding:10px 18px;border-radius:8px;cursor:pointer;";
+
+document.body.insertBefore(roadCanvas, document.body.firstChild);
+document.body.insertBefore(cashoutBtn, roadCanvas.nextSibling);
+
+const ctx = roadCanvas.getContext("2d");
+let running = false;
+let chickenX = 30;
+let carX = roadCanvas.width + 40;
+let multiplier = 1.0;
+
+function startVisualRound() {
+  running = true;
+  chickenX = 30;
+  carX = roadCanvas.width + 40;
+  multiplier = 1.0;
+  requestAnimationFrame(loop);
+}
+
+function drawScene() {
+  ctx.clearRect(0, 0, roadCanvas.width, roadCanvas.height);
+
+  ctx.fillStyle = "#334155";
+  ctx.fillRect(0, 95, roadCanvas.width, 55);
+
+  ctx.fillStyle = "#facc15";
+  for (let x = 0; x < roadCanvas.width; x += 40) {
+    ctx.fillRect(x, 120, 22, 4);
+  }
+
+  ctx.font = "28px sans-serif";
+  ctx.fillText("🐔", chickenX, 118);
+  ctx.fillText("🚗", carX, 118);
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillText("x" + multiplier.toFixed(2), 14, 28);
+}
+
+function loop() {
+  if (!running) return;
+
+  chickenX += 0.9;
+  carX -= 2.4;
+  multiplier += 0.015;
+
+  drawScene();
+
+  if (carX <= chickenX + 24) {
+    running = false;
+    alert("اصطدمت السيارة بالجاجة! انتهت الجولة.");
+    return;
+  }
+
+  if (chickenX >= roadCanvas.width - 45) {
+    chickenX = roadCanvas.width - 45;
+  }
+
+  requestAnimationFrame(loop);
+}
+
+cashoutBtn.addEventListener("click", () => {
+  if (!running) return;
+  running = false;
+  alert("تم سحب الأرباح على معامل x" + multiplier.toFixed(2));
+});
+
+drawScene();
+startVisualRound();
 
     refreshWallet();
   </script>
