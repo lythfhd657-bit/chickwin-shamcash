@@ -434,89 +434,49 @@ app.get('/', (req, res) => {
       });
       const data = await res.json();
       show(data);
-      refreshWallet();
-    }
+      refreshWallet().
+      const oldCanvas = document.getElementById("roadCanvas");
+if (oldCanvas) oldCanvas.remove();
+const oldBtn = document.getElementById("cashoutBtn");
+if (oldBtn) oldBtn.remove();
+const oldControls = document.getElementById("chickenControlsWrap");
+if (oldControls) oldControls.remove();
+
 const roadCanvas = document.createElement("canvas");
 roadCanvas.id = "roadCanvas";
 roadCanvas.width = 360;
-roadCanvas.height = 170;
-roadCanvas.style.cssText = "width:100%;max-width:420px;border-radius:12px;background:#1e293b;display:block;margin:12px auto;";
+roadCanvas.height = 220;
+roadCanvas.style.cssText = "width:100%;max-width:420px;border-radius:12px;background:#0f172a;display:block;margin:12px auto;touch-action:manipulation;";
+
+const controlsWrap = document.createElement("div");
+controlsWrap.id = "chickenControlsWrap";
+controlsWrap.style.cssText = "display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto;max-width:420px;";
+
+const jumpBtn = document.createElement("button");
+jumpBtn.id = "jumpBtn";
+jumpBtn.type = "button";
+jumpBtn.textContent = "🐔 نط / تقدم";
+jumpBtn.style.cssText = "padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold;";
 
 const cashoutBtn = document.createElement("button");
 cashoutBtn.id = "cashoutBtn";
 cashoutBtn.type = "button";
 cashoutBtn.textContent = "سحب الأرباح الآن";
-cashoutBtn.style.cssText = "display:block;margin:8px auto;padding:10px 18px;border-radius:8px;cursor:pointer;";
+cashoutBtn.style.cssText = "padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold;";
+
+controlsWrap.appendChild(jumpBtn);
+controlsWrap.appendChild(cashoutBtn);
 
 document.body.insertBefore(roadCanvas, document.body.firstChild);
-document.body.insertBefore(cashoutBtn, roadCanvas.nextSibling);
+document.body.insertBefore(controlsWrap, roadCanvas.nextSibling);
 
 const ctx = roadCanvas.getContext("2d");
-let running = false;
-let chickenX = 30;
-let carX = roadCanvas.width + 40;
-let multiplier = 1.0;
 
-function startVisualRound() {
-  running = true;
-  chickenX = 30;
-  carX = roadCanvas.width + 40;
-  multiplier = 1.0;
-  requestAnimationFrame(loop);
-}
+const lanesY = [175, 135, 95, 55];
+const cars = [
+  { lane: 0, x: 260, speed: 2.1, emoji: "🚗" },
+  { lane: 1, x: 90, speed: -2.5, emoji:
 
-function drawScene() {
-  ctx.clearRect(0, 0, roadCanvas.width, roadCanvas.height);
-
-  ctx.fillStyle = "#334155";
-  ctx.fillRect(0, 95, roadCanvas.width, 55);
-
-  ctx.fillStyle = "#facc15";
-  for (let x = 0; x < roadCanvas.width; x += 40) {
-    ctx.fillRect(x, 120, 22, 4);
-  }
-
-  ctx.font = "28px sans-serif";
-  ctx.fillText("🐔", chickenX, 118);
-  ctx.fillText("🚗", carX, 118);
-
-  ctx.fillStyle = "#f8fafc";
-  ctx.font = "bold 16px sans-serif";
-  ctx.fillText("x" + multiplier.toFixed(2), 14, 28);
-}
-
-function loop() {
-  if (!running) return;
-
-  chickenX += 0.9;
-  carX -= 2.4;
-  multiplier += 0.015;
-
-  drawScene();
-
-  if (carX <= chickenX + 24) {
-    running = false;
-    alert("اصطدمت السيارة بالجاجة! انتهت الجولة.");
-    return;
-  }
-
-  if (chickenX >= roadCanvas.width - 45) {
-    chickenX = roadCanvas.width - 45;
-  }
-
-  requestAnimationFrame(loop);
-}
-
-cashoutBtn.addEventListener("click", () => {
-  if (!running) return;
-  running = false;
-  alert("تم سحب الأرباح على معامل x" + multiplier.toFixed(2));
-});
-
-drawScene();
-startVisualRound();
-
-    refreshWallet();
   </script>
 </body>
 </html>`);
